@@ -1,0 +1,183 @@
+<!-- prettier-ignore -->
+{% extends "website/layout.html" %}
+{% load static %}
+{% block title %}Contact Us{% endblock %}
+
+{% block content %}
+<link rel="stylesheet" href="{% static 'css/contact.css' %}">
+
+<div class="contact-page">
+
+  <!-- ── Header ── -->
+  <div class="contact-header">
+    <div class="contact-eyebrow">📩 Get In Touch</div>
+    <h1>We'd love to <em>hear</em> from you</h1>
+    <p>Have questions, suggestions, or want to collaborate? Reach out anytime.</p>
+  </div>
+
+  <!-- ── Two-column grid ── -->
+  <div class="contact-grid">
+
+    <!-- ── LEFT: Form Card ── -->
+    <div class="form-card">
+      <div class="form-card-strip"></div>
+      <div class="form-card-body">
+
+        <h2 class="form-card-title">Send a Message</h2>
+        <p class="form-card-sub">Fill in the form and we'll get back to you within 24 hours.</p>
+
+        <!-- Success -->
+        {% if success %}
+        <div class="alert alert-success">
+          <span class="alert-icon">✅</span>
+          {{ success }}
+        </div>
+        {% endif %}
+
+        <!-- Error -->
+        {% if error %}
+        <div class="alert alert-error">
+          <span class="alert-icon">⚠️</span>
+          {{ error }}
+        </div>
+        {% endif %}
+
+        <form method="POST" action="{% url 'contact' %}">
+          {% csrf_token %}
+
+          <!-- Name -->
+          <div class="form-group">
+            <label for="id_name">Your Name <span class="required-star">*</span></label>
+            <div class="input-icon-wrap">
+              <span class="input-icon">👤</span>
+              <input
+                type="text"
+                id="id_name"
+                name="name"
+                placeholder="e.g. Arjun Sharma"
+                class="form-input"
+                autocomplete="name"
+                required
+              >
+            </div>
+          </div>
+
+          <!-- Email -->
+          <div class="form-group">
+            <label for="id_email">Email Address <span class="required-star">*</span></label>
+            <div class="input-icon-wrap">
+              <span class="input-icon">✉️</span>
+              <input
+                type="email"
+                id="id_email"
+                name="email"
+                placeholder="you@example.com"
+                class="form-input"
+                autocomplete="email"
+                required
+              >
+            </div>
+          </div>
+
+          <!-- Subject -->
+          <div class="form-group">
+            <label for="id_subject">Subject <span class="required-star">*</span></label>
+            <div class="input-icon-wrap">
+              <span class="input-icon">📝</span>
+              <input
+                type="text"
+                id="id_subject"
+                name="subject"
+                placeholder="What is this about?"
+                class="form-input"
+                required
+              >
+            </div>
+          </div>
+
+          <!-- Message -->
+          <div class="form-group">
+            <label for="id_message">Message <span class="required-star">*</span></label>
+            <textarea
+              id="id_message"
+              name="message"
+              rows="5"
+              placeholder="Write your message here..."
+              class="form-textarea"
+              required
+            ></textarea>
+          </div>
+
+          <button type="submit" class="btn-submit">
+            <span class="btn-icon">📩</span>
+            Send Message
+          </button>
+
+        </form>
+      </div>
+    </div>
+
+    <!-- ── RIGHT: Info Panel ── -->
+    <div class="info-panel">
+
+      <!-- Contact Details Card -->
+      <div class="info-card">
+        <h3 class="info-card-title">Contact Details</h3>
+        <p class="info-card-sub">Reach us directly through any of the channels below.</p>
+
+        <div class="contact-detail-list">
+
+          <div class="contact-detail-item">
+            <div class="detail-icon-wrap">📍</div>
+            <div class="detail-text">
+              <span class="detail-label">Address</span>
+              <span class="detail-value">Ahmedabad, Gujarat, India</span>
+            </div>
+          </div>
+
+          <a href="mailto:support@raktseva.com" class="contact-detail-item">
+            <div class="detail-icon-wrap">📧</div>
+            <div class="detail-text">
+              <span class="detail-label">Email</span>
+              <span class="detail-value">support@raktseva.com</span>
+            </div>
+          </a>
+
+          <a href="tel:+919876543210" class="contact-detail-item">
+            <div class="detail-icon-wrap">📞</div>
+            <div class="detail-text">
+              <span class="detail-label">Phone</span>
+              <span class="detail-value">+91 98765 43210</span>
+            </div>
+          </a>
+
+        </div>
+      </div>
+
+      <!-- Response time badge -->
+      <div class="response-badge">
+        <span class="response-badge-icon">⚡</span>
+        We typically respond within <strong>&nbsp;24 hours</strong>.
+      </div>
+
+      <!-- Map Card -->
+      <div class="map-card">
+        <div class="map-card-header">
+          <div class="map-card-header-icon">🗺️</div>
+          <span class="map-card-header-text">Ahmedabad, Gujarat</span>
+        </div>
+        <iframe
+          class="map-frame"
+          src="https://maps.google.com/maps?q=Ahmedabad&t=&z=13&ie=UTF8&iwloc=&output=embed"
+          allowfullscreen=""
+          loading="lazy"
+          title="Our location"
+        ></iframe>
+      </div>
+
+    </div>
+
+  </div>
+
+</div>
+{% endblock %}

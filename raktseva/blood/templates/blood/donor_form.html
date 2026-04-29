@@ -1,0 +1,228 @@
+<!-- prettier-ignore -->
+{% extends "website/layout.html" %}
+{% load static %}
+{% block title %}Register Donor{% endblock %}
+
+{% block content %}
+<link rel="stylesheet" href="{% static 'css/donor_form.css' %}">
+
+<div class="register-page">
+
+  <!-- ── Back link ── -->
+  <a href="{% url 'donor_list' %}" class="back-link">
+    ← Back to Donors
+  </a>
+
+  <!-- ── Header ── -->
+  <div class="register-header">
+    <div class="register-eyebrow">🩸 Donor Registration</div>
+    <h1>Become a <em>Life Saver</em></h1>
+    <p>Join our network of verified blood donors and help patients in need across your city.</p>
+  </div>
+
+  <!-- ── Trust Strip ── -->
+  <div class="trust-strip">
+    <div class="trust-item">
+      <div class="trust-icon">🔒</div>
+      <span class="trust-label">Private &amp; Secure</span>
+    </div>
+    <div class="trust-sep"></div>
+    <div class="trust-item">
+      <div class="trust-icon">✅</div>
+      <span class="trust-label">Free to Join</span>
+    </div>
+    <div class="trust-sep"></div>
+    <div class="trust-item">
+      <div class="trust-icon">💉</div>
+      <span class="trust-label">Save Lives</span>
+    </div>
+    <div class="trust-sep"></div>
+    <div class="trust-item">
+      <div class="trust-icon">🏥</div>
+      <span class="trust-label">Verified Network</span>
+    </div>
+  </div>
+
+  <!-- ── Form Card ── -->
+  <div class="form-card">
+    <div class="form-card-strip"></div>
+    <div class="form-card-body">
+
+      <form method="POST">
+        {% csrf_token %}
+
+        <!-- Personal Info -->
+        <div class="form-section-label">Personal Information</div>
+
+        <div class="form-grid">
+
+          <!-- Full Name -->
+          <div class="form-group">
+            <label for="id_name">Full Name <span class="required-star">*</span></label>
+            <div class="input-icon-wrap">
+              <span class="input-icon">👤</span>
+              <input
+                type="text"
+                id="id_name"
+                name="name"
+                placeholder="e.g. Arjun Sharma"
+                class="form-input"
+                autocomplete="name"
+                required
+              >
+            </div>
+          </div>
+
+          <!-- Email -->
+          <div class="form-group">
+            <label for="id_email">Email Address <span class="required-star">*</span></label>
+            <div class="input-icon-wrap">
+              <span class="input-icon">✉️</span>
+              <input
+                type="email"
+                id="id_email"
+                name="email"
+                placeholder="you@example.com"
+                class="form-input"
+                autocomplete="email"
+                required
+              >
+            </div>
+          </div>
+
+          <!-- Phone -->
+          <div class="form-group">
+            <label for="id_phone">Phone Number <span class="required-star">*</span></label>
+            <div class="input-icon-wrap">
+              <span class="input-icon">📞</span>
+              <input
+                type="tel"
+                id="id_phone"
+                name="phone"
+                placeholder="10-digit mobile number"
+                maxlength="10"
+                pattern="[0-9]{10}"
+                class="form-input"
+                autocomplete="tel"
+                required
+              >
+            </div>
+            <span class="form-hint">Enter 10-digit number without country code</span>
+          </div>
+
+          <!-- Age -->
+          <div class="form-group">
+            <label for="id_age">Age <span class="required-star">*</span></label>
+            <div class="input-icon-wrap">
+              <span class="input-icon">🎂</span>
+              <input
+                type="number"
+                id="id_age"
+                name="age"
+                placeholder="Must be 18 – 65"
+                min="18"
+                max="65"
+                class="form-input"
+                required
+              >
+            </div>
+            <span class="form-hint">Eligible age: 18 to 65 years</span>
+          </div>
+
+          <!-- City -->
+          <div class="form-group full">
+            <label for="id_city">City <span class="required-star">*</span></label>
+            <div class="input-icon-wrap">
+              <span class="input-icon">📍</span>
+              <input
+                type="text"
+                id="id_city"
+                name="city"
+                placeholder="e.g. Surat, Ahmedabad, Mumbai..."
+                class="form-input"
+                autocomplete="address-level2"
+                required
+              >
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Blood Group -->
+        <div class="form-section-label" style="margin-top: 32px;">Blood Group</div>
+
+        <div class="blood-group-grid">
+
+          <input type="radio" name="blood_group" id="bg_apos" value="A+" class="blood-radio" required>
+          <label for="bg_apos" class="blood-label">
+            <span class="blood-label-type">A+</span>
+            <span class="blood-label-tag">Blood</span>
+          </label>
+
+          <input type="radio" name="blood_group" id="bg_aneg" value="A-" class="blood-radio">
+          <label for="bg_aneg" class="blood-label">
+            <span class="blood-label-type">A-</span>
+            <span class="blood-label-tag">Blood</span>
+          </label>
+
+          <input type="radio" name="blood_group" id="bg_bpos" value="B+" class="blood-radio">
+          <label for="bg_bpos" class="blood-label">
+            <span class="blood-label-type">B+</span>
+            <span class="blood-label-tag">Blood</span>
+          </label>
+
+          <input type="radio" name="blood_group" id="bg_bneg" value="B-" class="blood-radio">
+          <label for="bg_bneg" class="blood-label">
+            <span class="blood-label-type">B-</span>
+            <span class="blood-label-tag">Blood</span>
+          </label>
+
+          <input type="radio" name="blood_group" id="bg_opos" value="O+" class="blood-radio">
+          <label for="bg_opos" class="blood-label">
+            <span class="blood-label-type">O+</span>
+            <span class="blood-label-tag">Blood</span>
+          </label>
+
+          <input type="radio" name="blood_group" id="bg_oneg" value="O-" class="blood-radio">
+          <label for="bg_oneg" class="blood-label">
+            <span class="blood-label-type">O-</span>
+            <span class="blood-label-tag">Blood</span>
+          </label>
+
+          <input type="radio" name="blood_group" id="bg_abpos" value="AB+" class="blood-radio">
+          <label for="bg_abpos" class="blood-label">
+            <span class="blood-label-type">AB+</span>
+            <span class="blood-label-tag">Blood</span>
+          </label>
+
+          <input type="radio" name="blood_group" id="bg_abneg" value="AB-" class="blood-radio">
+          <label for="bg_abneg" class="blood-label">
+            <span class="blood-label-type">AB-</span>
+            <span class="blood-label-tag">Blood</span>
+          </label>
+
+        </div>
+
+        <!-- Divider -->
+        <div class="form-divider"></div>
+
+        <!-- Submit -->
+        <div class="form-submit-area">
+          <button type="submit" class="btn-submit">
+            <span class="btn-submit-icon">🩸</span>
+            Register as Donor
+          </button>
+          <p class="submit-note">
+            By registering you agree to our
+            <a href="#">privacy policy</a>.
+            Your details are visible only to people in need.
+          </p>
+        </div>
+
+      </form>
+
+    </div>
+  </div>
+
+</div>
+{% endblock %}

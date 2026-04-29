@@ -1,0 +1,167 @@
+<!-- prettier-ignore -->
+{% extends "website/layout.html" %}
+{% load static %}
+{% block title %}Blood Requests{% endblock %}
+
+{% block content %}
+<link rel="stylesheet" href="{% static 'css/request_list.css' %}">
+
+<section class="requests-container">
+
+  <!-- ── Header ── -->
+  <div class="header">
+    <div>
+      <div class="header-eyebrow">🆘 Live Requests</div>
+      <h1>Blood <em>Requests</em></h1>
+      <p class="header-sub">Help patients in urgent need — one call can save a life.</p>
+    </div>
+    <a href="{% url 'request_create' %}" class="btn-primary">
+      + Request Blood
+    </a>
+  </div>
+
+  <!-- ── Stats Bar ── -->
+  <div class="stats-bar">
+    <div class="stat-item">
+      <span class="stat-num">{{ requests|length }}</span>
+      <span class="stat-label">Open Requests</span>
+    </div>
+    <div class="stat-item">
+      <span class="stat-num">8</span>
+      <span class="stat-label">Blood Groups</span>
+    </div>
+    <div class="stat-item">
+      <span class="stat-num">24/7</span>
+      <span class="stat-label">Active</span>
+    </div>
+    <div class="stat-item">
+      <span class="stat-num">&lt;30m</span>
+      <span class="stat-label">Avg. Response</span>
+    </div>
+  </div>
+
+  <!-- ── Search / Filter ── -->
+  <form method="GET" class="search-box">
+    <div class="search-icon-wrap">🔍</div>
+
+    <input
+      type="text"
+      name="city"
+      placeholder="Search by city..."
+      value="{{ request.GET.city }}"
+    >
+
+    <div class="search-divider"></div>
+
+    <div class="select-wrap">
+      <select name="blood_group">
+        <option value="">All Blood Groups</option>
+        <option value="A+"  {% if request.GET.blood_group == "A+"  %}selected{% endif %}>A+</option>
+        <option value="A-"  {% if request.GET.blood_group == "A-"  %}selected{% endif %}>A-</option>
+        <option value="B+"  {% if request.GET.blood_group == "B+"  %}selected{% endif %}>B+</option>
+        <option value="B-"  {% if request.GET.blood_group == "B-"  %}selected{% endif %}>B-</option>
+        <option value="O+"  {% if request.GET.blood_group == "O+"  %}selected{% endif %}>O+</option>
+        <option value="O-"  {% if request.GET.blood_group == "O-"  %}selected{% endif %}>O-</option>
+        <option value="AB+" {% if request.GET.blood_group == "AB+" %}selected{% endif %}>AB+</option>
+        <option value="AB-" {% if request.GET.blood_group == "AB-" %}selected{% endif %}>AB-</option>
+      </select>
+    </div>
+
+    <button type="submit">Search</button>
+  </form>
+
+  <!-- ── Results Label ── -->
+  <div class="results-label">
+    <h2>Active Requests</h2>
+    <span class="results-count">{{ requests|length }} found</span>
+  </div>
+
+  <!-- ── Request Cards ── -->
+  <div class="request-grid">
+
+    {% for req in requests %}
+
+    <div class="request-card">
+
+      <!-- Strip changes colour for critical requests -->
+      <div class="card-strip {% if req.units_required >= 4 %}urgent{% endif %}"></div>
+
+      <div class="card-body">
+
+        <!-- Top row: name + blood badge -->
+        <div class="card-top">
+          <div class="card-top-left">
+            <div class="patient-name">{{ req.patient_name }}</div>
+
+            <!-- Urgency pill -->
+            {% if req.units_required >= 4 %}
+            <span class="urgency-pill critical">
+              <span class="urgency-dot"></span> Critical
+            </span>
+            {% elif req.units_required >= 2 %}
+            <span class="urgency-pill urgent">
+              <span class="urgency-dot"></span> Urgent
+            </span>
+            {% else %}
+            <span class="urgency-pill normal">
+              <span class="urgency-dot"></span> Stable
+            </span>
+            {% endif %}
+          </div>
+
+          <span class="blood-badge">{{ req.blood_group }}</span>
+        </div>
+
+        <div class="card-divider"></div>
+
+        <!-- Info rows -->
+        <div class="card-info">
+          <div class="info-row">
+            <span class="info-row-icon">📍</span>
+            <span class="info-row-text">{{ req.city }}</span>
+          </div>
+
+          {% if req.hospital %}
+          <div class="info-row">
+            <span class="info-row-icon">🏥</span>
+            <span class="info-row-text">{{ req.hospital }}</span>
+          </div>
+          {% endif %}
+
+          <div class="info-row">
+            <span class="info-row-icon">🩸</span>
+            <span class="units-highlight">{{ req.units_required }} unit{% if req.units_required != 1 %}s{% endif %} needed</span>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Footer: contact + call -->
+      <div class="card-footer">
+        <span class="contact-number">📞 {{ req.contact }}</span>
+        <a href="tel:{{ req.contact }}" class="call-btn">
+          📞 Call Now
+        </a>
+      </div>
+
+      <!-- Date -->
+      <div class="card-date">
+        🕐 {{ req.created_at|date:"M d, Y" }}
+      </div>
+
+    </div>
+
+    {% empty %}
+
+    <div class="empty-state">
+      <div class="empty-icon">🩸</div>
+      <h3>No requests right now</h3>
+      <p>There are currently no open blood requests. Check back soon or register as a donor.</p>
+    </div>
+
+    {% endfor %}
+
+  </div>
+
+</section>
+{% endblock %}

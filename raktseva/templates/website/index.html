@@ -1,0 +1,300 @@
+<!-- prettier-ignore -->
+
+{% extends "website/layout.html" %}
+{% load static %}
+{% block title %}Home — RaktSeva{% endblock %}
+
+{% block content %}
+<link rel="stylesheet" href="{% static 'css/home.css' %}">
+
+<div class="home-page">
+
+  <div class="hero-slider">
+
+    <div class="slides-track" id="slidesTrack">
+
+      <!-- Slide 1 -->
+      <div class="slide active" data-slide="0">
+        <div class="slide-inner">
+          <div class="slide-eyebrow">🩸 Blood Donor Network</div>
+          <h1 class="slide-headline">
+            Save a <em>Life</em><br>Today
+          </h1>
+          <p class="slide-body">
+            Every drop counts. Join our growing community of verified blood donors
+            and be ready when someone needs you most.
+          </p>
+          <div class="slide-cta">
+            <a href="{% url 'donor_create' %}" class="btn-slide-primary">
+              🩸 Become a Donor
+            </a>
+            <a href="{% url 'donor_list' %}" class="btn-slide-ghost">
+              View Donors →
+            </a>
+          </div>
+        </div>
+        <div class="slide-numeral">01</div>
+      </div>
+
+      <!-- Slide 2 -->
+      <div class="slide" data-slide="1">
+        <div class="slide-inner">
+          <div class="slide-eyebrow">🆘 Emergency Request</div>
+          <h1 class="slide-headline">
+            Need Blood<br><em>Urgently?</em>
+          </h1>
+          <p class="slide-body">
+            Submit a blood request in under 60 seconds. We connect you with
+            available donors in your city — fast, free, and reliable.
+          </p>
+          <div class="slide-cta">
+            <a href="{% url 'request_create' %}" class="btn-slide-primary">
+              🆘 Request Blood Now
+            </a>
+            <a href="{% url 'request_list' %}" class="btn-slide-ghost">
+              View Requests →
+            </a>
+          </div>
+        </div>
+        <div class="slide-numeral">02</div>
+      </div>
+
+      <!-- Slide 3 -->
+      <div class="slide" data-slide="2">
+        <div class="slide-inner">
+          <div class="slide-eyebrow">❤️ Community First</div>
+          <h1 class="slide-headline">
+            Together We<br><em>Save Lives</em>
+          </h1>
+          <p class="slide-body">
+            A verified network of donors across every blood group. Search by city,
+            call directly, and make a difference in someone's life today.
+          </p>
+          <div class="slide-cta">
+            <a href="{% url 'donor_list' %}" class="btn-slide-primary">
+              👥 Find Donors
+            </a>
+            <a href="{% url 'about' %}" class="btn-slide-ghost">
+              Our Mission →
+            </a>
+          </div>
+        </div>
+        <div class="slide-numeral">03</div>
+      </div>
+
+    </div><!-- /.slides-track -->
+
+    <!-- Indicators + Controls -->
+    <div class="slide-indicators">
+      <div class="indicators-dots">
+        <button class="indicator-dot active" data-target="0" aria-label="Slide 1"></button>
+        <button class="indicator-dot" data-target="1" aria-label="Slide 2"></button>
+        <button class="indicator-dot" data-target="2" aria-label="Slide 3"></button>
+      </div>
+      <div class="slide-controls">
+        <button class="slide-btn" id="slidePrev" aria-label="Previous slide">←</button>
+        <button class="slide-btn" id="slideNext" aria-label="Next slide">→</button>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="stats-ticker">
+    <div class="ticker-item">
+      <span class="ticker-num">500+</span>
+      <span class="ticker-label">Donors Registered</span>
+    </div>
+    <div class="ticker-item">
+      <span class="ticker-num">8</span>
+      <span class="ticker-label">Blood Groups</span>
+    </div>
+    <div class="ticker-item">
+      <span class="ticker-num">&lt;30m</span>
+      <span class="ticker-label">Avg. Response</span>
+    </div>
+    <div class="ticker-item">
+      <span class="ticker-num">100%</span>
+      <span class="ticker-label">Free Service</span>
+    </div>
+  </div>
+
+  <section class="features-section">
+    <div class="features-header">
+      <div class="section-eyebrow">What We Offer</div>
+      <h2>Everything you need,<br><em>in one place</em></h2>
+      <p>Designed to remove every barrier between a donor and someone in need.</p>
+    </div>
+
+    <div class="features-grid">
+
+      <a href="{% url 'donor_create' %}" class="feature-card">
+        <span class="feature-card-num">01</span>
+        <div class="feature-icon">🧑</div>
+        <h3>Become a Donor</h3>
+        <p>Register in minutes. Your details reach patients who need your blood group in your city.</p>
+        <span class="feature-card-link">Register now →</span>
+      </a>
+
+      <a href="{% url 'request_create' %}" class="feature-card">
+        <span class="feature-card-num">02</span>
+        <div class="feature-icon">🩸</div>
+        <h3>Request Blood</h3>
+        <p>Submit an emergency request and connect with verified donors in under 30 minutes.</p>
+        <span class="feature-card-link">Make a request →</span>
+      </a>
+
+      <a href="{% url 'donor_list' %}" class="feature-card">
+        <span class="feature-card-num">03</span>
+        <div class="feature-icon">📍</div>
+        <h3>Find Donors</h3>
+        <p>Search by city and blood group. Call donors directly — no middlemen, no delays.</p>
+        <span class="feature-card-link">Search donors →</span>
+      </a>
+
+    </div>
+  </section>
+
+  <section class="why-section">
+
+    <div class="why-text">
+      <div class="why-eyebrow">Why RaktSeva</div>
+      <h2>Built for <em>speed</em> when every second matters</h2>
+      <p>
+        Our platform connects donors and recipients instantly — no paperwork,
+        no delays. We focus on reliability, speed, and saving lives.
+      </p>
+      <div class="why-checks">
+        <div class="why-check">
+          <span class="check-icon">✅</span>
+          Fast donor search by city and blood group
+        </div>
+        <div class="why-check">
+          <span class="check-icon">✅</span>
+          Easy emergency blood request in under 60 seconds
+        </div>
+        <div class="why-check">
+          <span class="check-icon">✅</span>
+          Secure, verified donor profiles
+        </div>
+        <div class="why-check">
+          <span class="check-icon">✅</span>
+          100% free — always, for everyone
+        </div>
+      </div>
+    </div>
+
+    <div class="why-visual">
+      <img
+        src="https://images.unsplash.com/photo-1581594693702-fbdc51b2763b?auto=format&fit=crop&w=900&q=80"
+        alt="Blood donation"
+      >
+      <div class="why-chip why-chip-1">
+        <div class="why-chip-icon">🩸</div>
+        <div class="why-chip-text">
+          <span class="why-chip-val">500+</span>
+          <span class="why-chip-label">Active Donors</span>
+        </div>
+      </div>
+      <div class="why-chip why-chip-2">
+        <div class="why-chip-icon">⚡</div>
+        <div class="why-chip-text">
+          <span class="why-chip-val">&lt;30m</span>
+          <span class="why-chip-label">Avg. Response</span>
+        </div>
+      </div>
+    </div>
+
+  </section>
+
+
+  <section class="cta-banner">
+    <div class="cta-inner">
+      <div class="cta-eyebrow">❤️ Join the Network</div>
+      <h2>Become a<br><em>lifesaver</em> today</h2>
+      <p>One registration. One call. One life saved. Be part of something that truly matters.</p>
+      <div class="cta-buttons">
+        <a href="{% url 'donor_create' %}" class="btn-cta-primary">
+          🩸 Register as Donor
+        </a>
+        <a href="{% url 'about' %}" class="btn-cta-ghost">
+          Learn More →
+        </a>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<script>
+(function () {
+  const track   = document.getElementById('slidesTrack');
+  if (!track) return;
+
+  const slides  = Array.from(track.querySelectorAll('.slide'));
+  const dots    = Array.from(document.querySelectorAll('.indicator-dot'));
+  const btnPrev = document.getElementById('slidePrev');
+  const btnNext = document.getElementById('slideNext');
+
+  let current  = 0;
+  let timer    = null;
+  const DELAY  = 5000;
+
+  function goTo(idx) {
+    // Clamp
+    idx = (idx + slides.length) % slides.length;
+
+    // Hide current
+    slides[current].classList.remove('active');
+    dots[current].classList.remove('active');
+
+    // Animate new slide in
+    current = idx;
+    const slide = slides[current];
+
+    // Reset animations by cloning children
+    slide.classList.add('active');
+    dots[current].classList.add('active');
+
+    // Re-trigger CSS animations
+    slide.querySelectorAll('[class*="slide-"]').forEach(el => {
+      el.style.animation = 'none';
+      el.offsetHeight;   // reflow
+      el.style.animation = '';
+    });
+  }
+
+  function next() { goTo(current + 1); }
+  function prev() { goTo(current - 1); }
+
+  function startTimer() {
+    clearInterval(timer);
+    timer = setInterval(next, DELAY);
+  }
+
+  // Events
+  btnNext.addEventListener('click', () => { next(); startTimer(); });
+  btnPrev.addEventListener('click', () => { prev(); startTimer(); });
+
+  dots.forEach(dot => {
+    dot.addEventListener('click', () => {
+      goTo(parseInt(dot.dataset.target));
+      startTimer();
+    });
+  });
+
+  // Pause on hover
+  const slider = document.querySelector('.hero-slider');
+  slider.addEventListener('mouseenter', () => clearInterval(timer));
+  slider.addEventListener('mouseleave', startTimer);
+
+  // Keyboard
+  document.addEventListener('keydown', e => {
+    if (e.key === 'ArrowLeft')  { prev(); startTimer(); }
+    if (e.key === 'ArrowRight') { next(); startTimer(); }
+  });
+
+  startTimer();
+})();
+</script>
+
+{% endblock %}

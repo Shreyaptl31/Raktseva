@@ -1,0 +1,206 @@
+<!-- prettier-ignore -->
+{% extends "website/layout.html" %}
+{% load static %}
+{% block title %}Request Blood{% endblock %}
+
+{% block content %}
+<link rel="stylesheet" href="{% static 'css/request_form.css' %}">
+
+<div class="request-page">
+
+  <!-- ── Back Link ── -->
+  <a href="{% url 'donor_list' %}" class="back-link">← Back to Donors</a>
+
+  <!-- ── Header ── -->
+  <div class="request-header">
+    <div class="request-eyebrow">🆘 Emergency Request</div>
+    <h1>Request <em>Blood</em> Now</h1>
+    <p>Fill in the details below and we'll match you with available donors in your city immediately.</p>
+  </div>
+
+  <!-- ── Urgency Banner ── -->
+  <div class="urgency-banner">
+    <span class="urgency-icon">⚡</span>
+    <div class="urgency-text">
+      Average response time: <span>under 30 minutes</span> for critical requests.
+    </div>
+  </div>
+
+  <!-- ── Error Alert ── -->
+  {% if error %}
+  <div class="error-alert">
+    <span class="error-alert-icon">⚠️</span>
+    <div class="error-alert-body">
+      <div class="error-alert-title">Submission Error</div>
+      <div class="error-alert-msg">{{ error }}</div>
+    </div>
+  </div>
+  {% endif %}
+
+  <!-- ── Form Card ── -->
+  <div class="form-card">
+    <div class="form-card-strip"></div>
+    <div class="form-card-body">
+
+      <form method="POST">
+        {% csrf_token %}
+
+        <!-- Patient Details -->
+        <div class="form-section-label">Patient Details</div>
+
+        <div class="form-grid">
+
+          <!-- Patient Name -->
+          <div class="form-group">
+            <label for="id_patient_name">Patient Name <span class="required-star">*</span></label>
+            <div class="input-icon-wrap">
+              <span class="input-icon">🧑‍⚕️</span>
+              <input
+                type="text"
+                id="id_patient_name"
+                name="patient_name"
+                placeholder="e.g. Rahul Mehta"
+                class="form-input"
+                required
+              >
+            </div>
+          </div>
+
+          <!-- Blood Group -->
+          <div class="form-group">
+            <label for="id_blood_group">Blood Group Required <span class="required-star">*</span></label>
+            <div class="select-wrapper">
+              <select id="id_blood_group" name="blood_group" class="form-select" required>
+                <option value="">Select Blood Group</option>
+                <option value="A+">A+</option>
+                <option value="A-">A-</option>
+                <option value="B+">B+</option>
+                <option value="B-">B-</option>
+                <option value="O+">O+</option>
+                <option value="O-">O-</option>
+                <option value="AB+">AB+</option>
+                <option value="AB-">AB-</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- City -->
+          <div class="form-group">
+            <label for="id_city">City <span class="required-star">*</span></label>
+            <div class="input-icon-wrap">
+              <span class="input-icon">📍</span>
+              <input
+                type="text"
+                id="id_city"
+                name="city"
+                placeholder="e.g. Surat, Ahmedabad..."
+                class="form-input"
+                required
+              >
+            </div>
+          </div>
+
+          <!-- Hospital -->
+          <div class="form-group">
+            <label for="id_hospital">
+              Hospital
+              <span class="optional-tag">Optional</span>
+            </label>
+            <div class="input-icon-wrap">
+              <span class="input-icon">🏥</span>
+              <input
+                type="text"
+                id="id_hospital"
+                name="hospital"
+                placeholder="Hospital or clinic name"
+                class="form-input"
+              >
+            </div>
+          </div>
+
+          <!-- Contact -->
+          <div class="form-group">
+            <label for="id_contact">Contact Number <span class="required-star">*</span></label>
+            <div class="input-icon-wrap">
+              <span class="input-icon">📞</span>
+              <input
+                type="tel"
+                id="id_contact"
+                name="contact"
+                placeholder="10-digit mobile number"
+                maxlength="10"
+                pattern="[0-9]{10}"
+                class="form-input"
+                required
+              >
+            </div>
+            <span class="form-hint">Donors will call you directly on this number</span>
+          </div>
+
+          <!-- Units Required -->
+          <div class="form-group">
+            <label for="id_units">Units Required <span class="required-star">*</span></label>
+            <div class="input-icon-wrap">
+              <span class="input-icon">🩸</span>
+              <input
+                type="number"
+                id="id_units"
+                name="units_required"
+                placeholder="e.g. 2"
+                min="1"
+                max="20"
+                class="form-input"
+                required
+              >
+            </div>
+            <span class="form-hint">1 unit = approx. 450 ml</span>
+          </div>
+
+        </div>
+
+        <!-- Urgency Level -->
+        <div class="form-section-label" style="margin-top: 32px;">Urgency Level</div>
+
+        <div class="urgency-grid">
+
+          <input type="radio" name="urgency" id="urg_critical" value="critical" class="urgency-radio">
+          <label for="urg_critical" class="urgency-label">
+            <span class="urgency-emoji">🔴</span>
+            <span class="urgency-level-name">Critical</span>
+            <span class="urgency-desc">Need within hours</span>
+          </label>
+
+          <input type="radio" name="urgency" id="urg_urgent" value="urgent" class="urgency-radio">
+          <label for="urg_urgent" class="urgency-label">
+            <span class="urgency-emoji">🟡</span>
+            <span class="urgency-level-name">Urgent</span>
+            <span class="urgency-desc">Need within a day</span>
+          </label>
+
+          <input type="radio" name="urgency" id="urg_planned" value="planned" class="urgency-radio">
+          <label for="urg_planned" class="urgency-label">
+            <span class="urgency-emoji">🟢</span>
+            <span class="urgency-level-name">Planned</span>
+            <span class="urgency-desc">Scheduled surgery</span>
+          </label>
+
+        </div>
+
+        <!-- Divider -->
+        <div class="form-divider"></div>
+
+        <!-- Submit -->
+        <div class="form-submit-area">
+          <button type="submit" class="btn-submit">
+            <span class="btn-submit-icon">🆘</span>
+            Submit Blood Request
+          </button>
+        </div>
+
+      </form>
+
+    </div>
+  </div>
+
+</div>
+{% endblock %}

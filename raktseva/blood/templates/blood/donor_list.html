@@ -1,0 +1,140 @@
+<!-- prettier-ignore -->
+{% extends "website/layout.html" %}
+{% load static %}
+{% block title %}Donors{% endblock %}
+
+{% block content %}
+<link rel="stylesheet" href="{% static 'css/donor_list.css' %}">
+
+<section class="donor-container">
+
+  <!-- ── Header ── -->
+  <div class="header">
+    <div>
+      <div class="header-eyebrow">🩸 Blood Donor Network</div>
+      <h1>Find a <em>Donor</em><br>Save a Life</h1>
+      <p class="header-sub">Connect with verified blood donors in your city, instantly.</p>
+    </div>
+
+    <a href="{% url 'donor_create' %}" class="btn-primary">
+      <span class="btn-icon">+</span>
+      Become a Donor
+    </a>
+  </div>
+
+  <!-- ── Stats Bar ── -->
+  <div class="stats-bar">
+    <div class="stat-item">
+      <span class="stat-num">{{ donors.count }}</span>
+      <span class="stat-label">Active Donors</span>
+    </div>
+    <div class="stat-item">
+      <span class="stat-num">8</span>
+      <span class="stat-label">Blood Groups</span>
+    </div>
+    <div class="stat-item">
+      <span class="stat-num">24/7</span>
+      <span class="stat-label">Available</span>
+    </div>
+    <div class="stat-item">
+      <span class="stat-num">Free</span>
+      <span class="stat-label">Always</span>
+    </div>
+  </div>
+
+  <!-- ── Search ── -->
+  <form method="GET" class="search-box">
+    <div class="search-icon-wrap">🔍</div>
+
+    <input
+      type="text"
+      name="city"
+      placeholder="Search by city or area..."
+      value="{{ request.GET.city }}"
+    >
+
+    <div class="search-divider"></div>
+
+    <div class="select-wrap">
+      <select name="blood_group">
+        <option value="">All Blood Groups</option>
+        {% for bg in blood_groups %}
+        <option value="{{ bg }}"
+          {% if request.GET.blood_group == bg %}selected{% endif %}>
+          {{ bg }}
+        </option>
+        {% endfor %}
+      </select>
+    </div>
+
+    <button type="submit">Search Donors</button>
+  </form>
+
+  <!-- ── Results label ── -->
+  <div class="results-label">
+    <h2>Available Donors</h2>
+    <span class="results-count">{{ donors|length }} found</span>
+  </div>
+
+  <!-- ── Donor Grid ── -->
+  <div class="donor-grid">
+
+    {% for donor in donors %}
+    <div class="donor-card">
+
+      <div class="card-strip"></div>
+
+      <div class="card-body">
+        <div class="top">
+          <div class="avatar">{{ donor.name|slice:":1" }}</div>
+
+          <div>
+            <h3>{{ donor.name }}</h3>
+            <p class="city">📍 {{ donor.city }}</p>
+          </div>
+
+          <span class="badge">{{ donor.blood_group }}</span>
+        </div>
+
+        <div class="card-divider"></div>
+
+        <div class="info">
+          <div class="info-item">
+            <span class="info-label">Age</span>
+            <span class="info-value">{{ donor.age }} yrs</span>
+          </div>
+          <div class="info-item">
+            <span class="info-label">Contact</span>
+            <span class="info-value">{{ donor.phone }}</span>
+          </div>
+        </div>
+
+        <div class="availability">
+          <span class="avail-dot"></span>
+          Available to donate
+        </div>
+      </div>
+
+      <div class="card-footer">
+        <a href="tel:{{ donor.phone }}" class="call-btn">
+          <span class="call-icon">📞</span>
+          <span class="call-text">Call Donor</span>
+          <span class="call-arrow">→</span>
+        </a>
+      </div>
+
+    </div>
+    {% empty %}
+
+    <div class="empty-state">
+      <div class="empty-icon">🔍</div>
+      <h3>No donors found</h3>
+      <p>Try a different city or blood group, or be the first to register in your area.</p>
+    </div>
+
+    {% endfor %}
+
+  </div>
+
+</section>
+{% endblock %}

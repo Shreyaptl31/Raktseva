@@ -1,0 +1,106 @@
+<!-- prettier-ignore -->
+{% extends "website/layout.html" %}
+
+{% block title %}Blood Requests{% endblock %}
+
+{% block content %}
+
+<!-- 🔴 Heading -->
+<section class="text-center mb-10">
+  <h1 class="text-4xl font-bold text-red-600">Blood Requests 🆘</h1>
+  <p class="text-gray-600 mt-2">Help people in urgent need</p>
+</section>
+
+<!-- 🧾 Request Form -->
+<section class="max-w-4xl mx-auto bg-white p-8 rounded-xl shadow mb-12">
+  <h2 class="text-2xl font-semibold mb-6">Request Blood</h2>
+
+  <form method="POST" class="grid md:grid-cols-2 gap-6">
+    {% csrf_token %}
+
+    <input type="text" name="patient_name" placeholder="Patient Name"
+      class="p-3 border rounded-lg">
+
+    <select name="blood_group" class="p-3 border rounded-lg">
+      <option value="">Select Blood Group</option>
+      <option>A+</option><option>A-</option>
+      <option>B+</option><option>B-</option>
+      <option>O+</option><option>O-</option>
+      <option>AB+</option><option>AB-</option>
+    </select>
+
+    <input type="text" name="city" placeholder="City"
+      class="p-3 border rounded-lg">
+
+    <input type="text" name="hospital" placeholder="Hospital (optional)"
+      class="p-3 border rounded-lg">
+
+
+    <input type="tel" name="contact" maxlength="10" pattern="[0-9]{10}"
+    placeholder="Contact Number" class="p-3 border rounded-lg">
+
+    <input type="number" name="units_required" placeholder="Units Required"
+      class="p-3 border rounded-lg">
+
+    <div class="md:col-span-2 text-center">
+      <button class="bg-red-600 text-white px-6 py-2 rounded hover:bg-red-700">
+        Submit Request
+      </button>
+    </div>
+  </form>
+</section>
+<!-- 📋 Requests List -->
+<section>
+  <div class="grid md:grid-cols-3 gap-8">
+
+    {% for req in requests %}
+    <div class="bg-white p-6 rounded-xl shadow hover:shadow-lg transition border-l-4 border-red-600">
+      
+      <h3 class="text-xl font-bold text-red-600 mb-2">
+        {{ req.patient_name }}
+      </h3>
+       <!-- 🔴 Urgent Badge -->
+  {% if req.units_required >= 4 %}
+  <span class="inline-block bg-red-100 text-red-600 text-xs font-semibold px-2 py-1 rounded mb-2">
+    Urgent 🔴
+  </span>
+  {% endif %}
+
+      <p class="text-gray-600">
+        Blood Group:
+        <span class="font-semibold">{{ req.blood_group }}</span>
+      </p>
+
+      <p class="text-gray-600">
+        City: {{ req.city }}
+      </p>
+
+      <p class="text-gray-600">
+        Hospital: {{ req.hospital }}
+      </p>
+
+      <p class="text-gray-600">
+        Units Needed: {{ req.units_required }}
+      </p>
+
+      <p class="text-gray-600">
+        📞 {{ req.contact }}
+      </p>
+
+      <p class="text-sm text-gray-400 mt-2">
+        Posted on: {{ req.created_at|date:"M d, Y" }}
+      </p>
+
+    </div>
+    {% empty %}
+
+    <div class="col-span-3 text-center">
+      <p class="text-gray-500 text-lg">No requests available 😌</p>
+    </div>
+
+    {% endfor %}
+
+  </div>
+</section>
+
+{% endblock %}

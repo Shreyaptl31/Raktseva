@@ -1,0 +1,240 @@
+<!-- prettier-ignore -->
+{% extends "website/layout.html" %}
+{% load static %}
+{% block title %}About Us{% endblock %}
+
+{% block content %}
+<link rel="stylesheet" href="{% static 'css/about.css' %}">
+
+<div class="about-page">
+
+  <section class="hero-section">
+    <div class="hero-eyebrow">🩸 RaktSeva Platform</div>
+    <h1>Connecting <em>Lives</em><br>Through Blood</h1>
+    <p>A platform dedicated to making blood donation simple, fast, and accessible for everyone.</p>
+
+    <div class="hero-stats">
+      <div class="hero-stat">
+        <div class="hero-stat-num">500+</div>
+        <div class="hero-stat-label">Donors Registered</div>
+      </div>
+      <div class="hero-stat-sep"></div>
+      <div class="hero-stat">
+        <div class="hero-stat-num">8</div>
+        <div class="hero-stat-label">Blood Groups Covered</div>
+      </div>
+      <div class="hero-stat-sep"></div>
+      <div class="hero-stat">
+        <div class="hero-stat-num">24/7</div>
+        <div class="hero-stat-label">Always Available</div>
+      </div>
+      <div class="hero-stat-sep"></div>
+      <div class="hero-stat">
+        <div class="hero-stat-num">100%</div>
+        <div class="hero-stat-label">Free Service</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════
+       WHO WE ARE
+  ══════════════════════════════════════ -->
+  <section class="about-split">
+
+    <div class="about-image-wrap">
+      <img
+        src="https://images.unsplash.com/photo-1581594693702-fbdc51b2763b?auto=format&fit=crop&w=900&q=80"
+        alt="Blood donation"
+      >
+    </div>
+
+    <div class="about-content">
+      <div class="about-eyebrow">Who We Are</div>
+      <h2>Built to save <em>lives</em> when every second counts</h2>
+      <p>
+        We are a platform dedicated to connecting blood donors with people in urgent need.
+        Our goal is to make the process of finding and donating blood simple, fast, and reliable.
+      </p>
+      <p>
+        Every second counts in emergencies, and our system ensures quick access to verified
+        donors — helping save lives when it matters most.
+      </p>
+
+      <div class="about-checks">
+        <div class="about-check">
+          <span class="check-icon">✅</span>
+          Verified donor profiles across all blood groups
+        </div>
+        <div class="about-check">
+          <span class="check-icon">✅</span>
+          Real-time blood request matching by city
+        </div>
+        <div class="about-check">
+          <span class="check-icon">✅</span>
+          100% free — no hidden charges, ever
+        </div>
+        <div class="about-check">
+          <span class="check-icon">✅</span>
+          Available 24/7 for critical emergencies
+        </div>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- ══════════════════════════════════════
+       MISSION & VISION
+  ══════════════════════════════════════ -->
+  <section class="mv-section">
+    <div class="section-header">
+      <div class="section-eyebrow">Our Purpose</div>
+      <h2>Mission &amp; <em>Vision</em></h2>
+      <p>The principles that drive every decision we make.</p>
+    </div>
+
+    <div class="mv-grid">
+
+      <div class="mv-card">
+        <div class="mv-card-strip"></div>
+        <div class="mv-card-body">
+          <div class="mv-icon">🎯</div>
+          <h3>Our Mission</h3>
+          <p>
+            To create a reliable and fast platform that connects donors and recipients,
+            ensuring no life is lost due to the lack of blood. We believe timely access
+            to safe blood is a right, not a privilege.
+          </p>
+        </div>
+      </div>
+
+      <div class="mv-card">
+        <div class="mv-card-strip"></div>
+        <div class="mv-card-body">
+          <div class="mv-icon">👁️</div>
+          <h3>Our Vision</h3>
+          <p>
+            To build a strong, nationwide community where every person can easily access
+            life-saving blood support anytime — making blood shortages a problem of the past.
+          </p>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════
+       FEATURES
+  ══════════════════════════════════════ -->
+  <section class="features-section">
+    <div class="section-header">
+      <div class="section-eyebrow">What We Offer</div>
+      <h2>Everything you need, <em>instantly</em></h2>
+      <p>Designed to remove every barrier between a donor and someone in need.</p>
+    </div>
+
+    <div class="features-grid">
+
+      <div class="feature-card">
+        <div class="feature-icon">⚡</div>
+        <h4>Fast Requests</h4>
+        <p>Submit an emergency blood request in under 60 seconds. We notify matching donors in your city immediately.</p>
+      </div>
+
+      <div class="feature-card">
+        <div class="feature-icon">👥</div>
+        <h4>Donor Network</h4>
+        <p>Access a growing network of registered, verified donors across all blood groups and cities.</p>
+      </div>
+
+      <div class="feature-card">
+        <div class="feature-icon">📍</div>
+        <h4>Easy Search</h4>
+        <p>Filter donors by city and blood group instantly. Find the right match without any hassle.</p>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════
+       COMPATIBILITY TABLE
+  ══════════════════════════════════════ -->
+  <section class="compat-section">
+    <div class="section-header">
+      <div class="section-eyebrow">Medical Reference</div>
+      <h2>Blood Group <em>Compatibility</em></h2>
+      <p>Who can donate blood to whom — a quick reference guide.</p>
+    </div>
+
+    <div class="table-card">
+      <div class="table-card-strip"></div>
+      <div class="table-scroll">
+        <table class="compat-table">
+          <thead>
+            <tr>
+              <th>Blood Group</th>
+              <th>Can Donate To</th>
+              <th>Can Receive From</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><span class="blood-cell">O-</span></td>
+              <td><span class="universal-badge">⭐ All Blood Groups</span></td>
+              <td>O-</td>
+            </tr>
+            <tr>
+              <td><span class="blood-cell">O+</span></td>
+              <td>O+, A+, B+, AB+</td>
+              <td>O+, O-</td>
+            </tr>
+            <tr>
+              <td><span class="blood-cell">A-</span></td>
+              <td>A-, A+, AB-, AB+</td>
+              <td>A-, O-</td>
+            </tr>
+            <tr>
+              <td><span class="blood-cell">A+</span></td>
+              <td>A+, AB+</td>
+              <td>A+, A-, O+, O-</td>
+            </tr>
+            <tr>
+              <td><span class="blood-cell">B-</span></td>
+              <td>B-, B+, AB-, AB+</td>
+              <td>B-, O-</td>
+            </tr>
+            <tr>
+              <td><span class="blood-cell">B+</span></td>
+              <td>B+, AB+</td>
+              <td>B+, B-, O+, O-</td>
+            </tr>
+            <tr>
+              <td><span class="blood-cell">AB-</span></td>
+              <td>AB-, AB+</td>
+              <td>AB-, A-, B-, O-</td>
+            </tr>
+            <tr>
+              <td><span class="blood-cell">AB+</span></td>
+              <td>AB+ only</td>
+              <td><span class="universal-badge">⭐ All Blood Groups</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════
+       CTA BANNER
+  ══════════════════════════════════════ -->
+  <section class="cta-banner">
+    <div class="cta-inner">
+      <h2>Join us &amp; <em>save lives</em> ❤️</h2>
+      <p>Be part of something meaningful. Register today and help a patient in need.</p>
+      <a href="{% url 'donor_create' %}" class="btn-cta">
+        🩸 Become a Donor
+      </a>
+    </div>
+  </section>
+
+</div>
+{% endblock %}

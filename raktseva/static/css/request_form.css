@@ -1,0 +1,529 @@
+/* ============================================================
+   BLOOD REQUEST — Professional White Medical UI
+   Matches: donor.css + donor_register.css aesthetic
+   ============================================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,300&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,400&display=swap');
+
+/* ── Variables (shared system) ── */
+:root {
+  --red:         #C8102E;
+  --red-dark:    #A00D24;
+  --red-light:   #FFF0F2;
+  --red-mid:     #FCE0E4;
+  --red-border:  #F5C0C7;
+
+  --amber:       #D97706;
+  --amber-light: #FFFBEB;
+  --amber-border:#FDE68A;
+
+  --bg-page:     #F4F6F9;
+  --bg-card:     #FFFFFF;
+  --bg-subtle:   #F2F4F7;
+
+  --ink:         #0F1621;
+  --ink-2:       #3A4456;
+  --ink-3:       #6B7A99;
+  --ink-4:       #A8B3C8;
+  --border:      #E4E9F2;
+  --border-dark: #CDD5E0;
+
+  --radius-sm:   6px;
+  --radius-md:   12px;
+  --radius-lg:   18px;
+  --radius-xl:   28px;
+
+  --shadow-sm:   0 2px 8px rgba(15,22,33,0.07), 0 1px 3px rgba(15,22,33,0.05);
+  --shadow-md:   0 8px 32px rgba(15,22,33,0.10), 0 2px 8px rgba(15,22,33,0.05);
+  --shadow-red:  0 4px 20px rgba(200,16,46,0.22), 0 1px 4px rgba(200,16,46,0.12);
+
+  --ease-out:    cubic-bezier(0.22, 1, 0.36, 1);
+  --font-display:'Fraunces', Georgia, serif;
+  --font-body:   'Plus Jakarta Sans', sans-serif;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  background: var(--bg-page);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 15px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ============================================================
+   PAGE WRAPPER
+   ============================================================ */
+.request-page {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 56px 24px 100px;
+}
+
+/* ============================================================
+   BACK LINK
+   ============================================================ */
+.back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 28px;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--ink-3);
+  text-decoration: none;
+  align-self: flex-start;
+  transition: color 0.2s ease, gap 0.2s var(--ease-out);
+  animation: slideFadeIn 0.5s var(--ease-out) both;
+}
+.back-link:hover { color: var(--red); gap: 10px; }
+
+/* ============================================================
+   HEADER
+   ============================================================ */
+.request-header {
+  text-align: center;
+  max-width: 520px;
+  margin-bottom: 36px;
+  animation: slideFadeIn 0.6s 0.04s var(--ease-out) both;
+}
+
+.request-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  color: var(--red);
+  margin-bottom: 12px;
+}
+.request-eyebrow::before,
+.request-eyebrow::after {
+  content: '';
+  display: block;
+  width: 20px;
+  height: 2px;
+  background: var(--red);
+  border-radius: 2px;
+}
+
+.request-header h1 {
+  font-family: var(--font-display);
+  font-size: clamp(1.9rem, 5vw, 2.8rem);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+  color: var(--ink);
+}
+.request-header h1 em {
+  font-style: italic;
+  color: var(--red);
+}
+
+.request-header p {
+  margin-top: 12px;
+  color: var(--ink-3);
+  font-size: 15px;
+}
+
+/* ============================================================
+   URGENCY BANNER
+   ============================================================ */
+.urgency-banner {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  max-width: 760px;
+  background: var(--amber-light);
+  border: 1.5px solid var(--amber-border);
+  border-radius: var(--radius-md);
+  padding: 14px 18px;
+  margin-bottom: 28px;
+  animation: slideFadeIn 0.6s 0.08s var(--ease-out) both;
+}
+
+.urgency-icon {
+  font-size: 20px;
+  flex-shrink: 0;
+}
+
+.urgency-text {
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--amber);
+}
+
+.urgency-text span {
+  font-weight: 400;
+  color: #92400E;
+}
+
+/* ============================================================
+   ERROR MESSAGE
+   ============================================================ */
+.error-alert {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  width: 100%;
+  max-width: 760px;
+  background: var(--red-light);
+  border: 1.5px solid var(--red-border);
+  border-radius: var(--radius-md);
+  padding: 14px 18px;
+  margin-bottom: 20px;
+  animation: slideFadeIn 0.4s var(--ease-out) both;
+}
+
+.error-alert-icon { font-size: 18px; flex-shrink: 0; margin-top: 1px; }
+
+.error-alert-body { flex: 1; }
+
+.error-alert-title {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--red);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  margin-bottom: 2px;
+}
+
+.error-alert-msg {
+  font-size: 14px;
+  color: #7F1D1D;
+  font-weight: 400;
+}
+
+/* ============================================================
+   FORM CARD
+   ============================================================ */
+.form-card {
+  width: 100%;
+  max-width: 760px;
+  background: var(--bg-card);
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-md);
+  overflow: hidden;
+  animation: slideFadeIn 0.65s 0.12s var(--ease-out) both;
+}
+
+.form-card-strip {
+  height: 5px;
+  background: linear-gradient(90deg, var(--red) 0%, #F87171 100%);
+}
+
+.form-card-body { padding: 44px 48px 48px; }
+
+/* ============================================================
+   FORM SECTIONS
+   ============================================================ */
+.form-section-label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+  margin-bottom: 20px;
+  margin-top: 32px;
+}
+.form-section-label:first-child { margin-top: 0; }
+.form-section-label::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--border);
+}
+
+/* ============================================================
+   FORM GRID
+   ============================================================ */
+.form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.form-group.full { grid-column: 1 / -1; }
+
+/* Labels */
+.form-group label {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.required-star { color: var(--red); }
+
+/* Optional tag */
+.optional-tag {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--ink-4);
+  background: var(--bg-subtle);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 1px 6px;
+  margin-left: 4px;
+}
+
+/* ── Inputs ── */
+.form-input,
+.form-select {
+  width: 100%;
+  padding: 13px 16px;
+  background: var(--bg-subtle);
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius-md);
+  font-family: var(--font-body);
+  font-size: 14.5px;
+  color: var(--ink);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+  outline: none;
+  appearance: none;
+  -webkit-appearance: none;
+}
+.form-input::placeholder { color: var(--ink-4); }
+.form-input:hover,
+.form-select:hover  { border-color: var(--border-dark); background: #fff; }
+.form-input:focus,
+.form-select:focus  {
+  border-color: var(--red);
+  background: #fff;
+  box-shadow: 0 0 0 4px rgba(200,16,46,0.08);
+}
+
+/* Icon-prefixed inputs */
+.input-icon-wrap { position: relative; }
+.input-icon {
+  position: absolute;
+  left: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 15px;
+  pointer-events: none;
+  color: var(--ink-4);
+  transition: color 0.2s ease;
+}
+.input-icon-wrap:focus-within .input-icon { color: var(--red); }
+.input-icon-wrap .form-input { padding-left: 42px; }
+
+/* Select */
+.select-wrapper { position: relative; }
+.select-wrapper::after {
+  content: '';
+  position: absolute;
+  right: 16px; top: 50%;
+  transform: translateY(-50%);
+  width: 0; height: 0;
+  border-left: 5px solid transparent;
+  border-right: 5px solid transparent;
+  border-top: 6px solid var(--ink-3);
+  pointer-events: none;
+  transition: border-color 0.2s ease;
+}
+.select-wrapper:focus-within::after { border-top-color: var(--red); }
+.form-select { padding-right: 42px; cursor: pointer; }
+.form-select option { background: #fff; color: var(--ink); }
+
+/* Hint */
+.form-hint {
+  font-size: 11.5px;
+  color: var(--ink-4);
+  font-weight: 400;
+}
+
+/* ============================================================
+   URGENCY LEVEL SELECTOR
+   ============================================================ */
+.urgency-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+}
+
+.urgency-radio { display: none; }
+
+.urgency-label {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 16px 12px;
+  background: var(--bg-subtle);
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  transition: all 0.2s var(--ease-out);
+  text-align: center;
+}
+
+.urgency-emoji { font-size: 22px; line-height: 1; }
+
+.urgency-level-name {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--ink-2);
+  transition: color 0.2s ease;
+}
+
+.urgency-desc {
+  font-size: 11px;
+  color: var(--ink-4);
+  font-weight: 500;
+  transition: color 0.2s ease;
+}
+
+/* Hover states */
+.urgency-label:hover { border-color: var(--border-dark); background: #fff; }
+
+/* Critical */
+#urg_critical:checked + .urgency-label {
+  background: var(--red-light);
+  border-color: var(--red);
+  box-shadow: 0 0 0 3px rgba(200,16,46,0.1);
+}
+#urg_critical:checked + .urgency-label .urgency-level-name { color: var(--red); }
+
+/* Urgent */
+#urg_urgent:checked + .urgency-label {
+  background: #FFFBEB;
+  border-color: #D97706;
+  box-shadow: 0 0 0 3px rgba(217,119,6,0.1);
+}
+#urg_urgent:checked + .urgency-label .urgency-level-name { color: #D97706; }
+
+/* Planned */
+#urg_planned:checked + .urgency-label {
+  background: #F0FDF4;
+  border-color: #16A34A;
+  box-shadow: 0 0 0 3px rgba(22,163,74,0.1);
+}
+#urg_planned:checked + .urgency-label .urgency-level-name { color: #16A34A; }
+
+/* ============================================================
+   DIVIDER
+   ============================================================ */
+.form-divider {
+  height: 1px;
+  background: var(--border);
+  margin: 36px 0;
+}
+
+/* ============================================================
+   SUBMIT AREA
+   ============================================================ */
+.form-submit-area {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+}
+
+.btn-submit {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 16px 52px;
+  background: var(--red);
+  color: #fff;
+  font-family: var(--font-body);
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  border: none;
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  transition: background 0.2s ease, transform 0.2s var(--ease-out), box-shadow 0.2s ease;
+  box-shadow: var(--shadow-red);
+  min-width: 260px;
+  position: relative;
+  overflow: hidden;
+}
+.btn-submit::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(255,255,255,0.1) 0%, transparent 100%);
+  pointer-events: none;
+}
+.btn-submit:hover {
+  background: var(--red-dark);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 28px rgba(200,16,46,0.32), 0 2px 6px rgba(200,16,46,0.14);
+}
+.btn-submit:active { transform: translateY(0); }
+
+.btn-submit-icon {
+  font-size: 16px;
+  transition: transform 0.25s var(--ease-out);
+}
+.btn-submit:hover .btn-submit-icon { transform: scale(1.15); }
+
+.submit-note {
+  font-size: 12px;
+  color: var(--ink-4);
+  font-weight: 500;
+  text-align: center;
+  max-width: 360px;
+}
+
+/* ============================================================
+   ANIMATIONS
+   ============================================================ */
+@keyframes slideFadeIn {
+  from { opacity: 0; transform: translateY(-16px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ============================================================
+   RESPONSIVE
+   ============================================================ */
+@media (max-width: 768px) {
+  .request-page    { padding: 32px 16px 72px; }
+  .form-card-body  { padding: 28px 24px 36px; }
+  .form-grid       { grid-template-columns: 1fr; gap: 14px; }
+  .form-group.full { grid-column: 1; }
+  .urgency-grid    { grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  .urgency-label   { padding: 12px 8px; }
+  .urgency-desc    { display: none; }
+  .btn-submit      { width: 100%; min-width: unset; padding: 15px 24px; }
+}
+
+@media (max-width: 480px) {
+  .request-header h1 { font-size: 1.8rem; }
+  .form-card-body    { padding: 22px 18px 28px; }
+  .urgency-emoji     { font-size: 18px; }
+  .urgency-level-name{ font-size: 12px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.1ms !important;
+  }
+}
